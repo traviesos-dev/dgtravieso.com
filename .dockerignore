@@ -1,0 +1,6 @@
+.git
+.github
+.gitmodules
+public/
+resources/
+*.code-workspace
