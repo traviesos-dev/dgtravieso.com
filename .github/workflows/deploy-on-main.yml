@@ -1,0 +1,34 @@
+name: Deploy to the travieso stack
+
+# Written into each target repo by the "Sync deploy workflow to target
+# repos" workflow of traviesos-dev/infra — do not edit here; change the
+# template in that repo and re-run its workflow instead.
+#
+# On every push to main (and nothing else), dispatches the infra repo's
+# "Deploy app" workflow with this repository as the build source, using
+# the ACTION_TRIGGER_TOKEN secret (a fine-grained PAT with only the
+# Actions permission on the infra repo) that the same infra repo
+# delivers with its "Sync secrets to target repos" workflow.
+
+on:
+  push:
+    branches: [main]
+
+concurrency: { group: deploy, cancel-in-progress: false }
+permissions: { contents: read }
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Deploy app in the infra repo
+        env:
+          GH_TOKEN: ${{ secrets.ACTION_TRIGGER_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh workflow run deploy-app.yml \
+            --repo traviesos-dev/infra \
+            --ref main \
+            -f app=daniel \
+            -f repo=traviesos-dev/dgtravieso.com \
+            -f branch=main
