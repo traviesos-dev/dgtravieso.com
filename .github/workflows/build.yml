@@ -26,8 +26,19 @@ jobs:
         hugo-version: '0.171.2'
         extended: true
 
-    - name: Check install Hugo
-      run: hugo version
+    # Modern Hugo dropped the embedded libsass: toCSS needs the dart-sass
+    # binary. Keep in sync with the Dockerfile.
+    - name: Install dart-sass
+      run: |
+        set -euo pipefail
+        curl -fsSL "https://github.com/sass/dart-sass/releases/download/1.108.2/dart-sass-1.108.2-linux-x64.tar.gz" \
+          | tar -xz -C /opt
+        echo "/opt/dart-sass" >> "$GITHUB_PATH"
+
+    - name: Check installed versions
+      run: |
+        hugo version
+        sass --version
 
     - name: Build
       run: hugo --minify
