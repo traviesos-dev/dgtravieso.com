@@ -1,43 +1,33 @@
 baseURL = "https://dgtravieso.com/"
-languageCode = "en-us"
+locale = "en-US"
 defaultContentLanguage = "en"
 title = "Daniel Travieso"
-theme = "hermit"
-# enableGitInfo = true
-pygmentsCodefences  = true
-pygmentsUseClasses  = true
-# hasCJKLanguage = true  # If Chinese/Japanese/Korean is your main content language, enable this to make wordCount works right.
+theme = "hermit-v2"
+
 rssLimit = 10  # Maximum number of items in the RSS feed.
 copyright = "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License." # This message is only used by the RSS template.
 enableEmoji = true  # Shorthand emojis in content files - https://gohugo.io/functions/emojify/
 # googleAnalytics = "UA-123-45"
 # disqusShortname = "yourdiscussshortname"
 
-[author]
-  name = "Daniel Travieso"
-
-[blackfriday]
-  # hrefTargetBlank = true
-  # noreferrerLinks = true
-  # nofollowLinks = true
+# Syntax highlighting renders CSS classes so assets/scss/_syntax.scss can color
+# them (the old pygmentsUseClasses behaviour).
+[markup.highlight]
+  noClasses = false
 
 [taxonomies]
   tag = "tags"
   # Categories are disabled by default.
 
 [params]
-  dateform        = "Jan 2, 2006"
-  dateformShort   = "Jan 2"
-  dateformNum     = "2006-01-02"
-  dateformNumTime = "2006-01-02 15:04 -0700"
-
   # Metadata mostly used in document's head
   # description = ""
   # images = [""]
 
   homeSubtitle = "software engineer with passion.<br> backend, microservices, software engineering, and many other interests."
+  homeSubtitlePrinter = false  # Keep the homepage subtitle static; no typewriter.
   footerCopyright = ' &#183; <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>'
-  mainCopyright = """ 
+  mainCopyright = """
   Powered by <a href="https://gohugo.io" target="_blank" rel="noopener">hugo</a>;
   <br>Theme <a href="https://github.com/Track3/hermit" target="_blank" rel="noopener">hermit</a> is licensed under <a href="https://github.com/Track3/hermit/blob/master/LICENSE" target="_blank" rel="noopener">MIT</a>;
   """
@@ -49,30 +39,43 @@ enableEmoji = true  # Shorthand emojis in content files - https://gohugo.io/func
   # Toggling this option needs to rebuild SCSS, requires Hugo extended version
   justifyContent = true  # Set "text-align: justify" to `.content`.
 
-  relatedPosts = true  # Add a related content section to all single posts page
-
   code_copy_button = true # Turn on/off the code-copy-button for code-fields
-  
-  # Add custom css
-  customCSS = []
+
+  # Optional Hermit-V2 features, off to match the old site's look.
+  scrollToTop = false
+  shareSocial = false
 
   # Social Icons
-  # Check https://github.com/Track3/hermit#social-icons for more info.
-  [[params.social]]
+  # Check https://github.com/1bl4z3r/hermit-V2#social-icons for more info.
+  [[params.socialLinks]]
     name = "twitter"
     url = "https://twitter.com/debalboas"
 
-  [[params.social]]
+  [[params.socialLinks]]
     name = "instagram"
     url = "https://instagram.com/traviesod"
 
-  [[params.social]]
+  [[params.socialLinks]]
     name = "github"
     url = "https://github.com/fakegermano"
 
-  [[params.social]]
+  [[params.socialLinks]]
     name = "linkedin"
     url = "https://www.linkedin.com/in/danielgtravieso"
+
+# The author is site-wide: rendered in post footers and the homepage.
+[params.author]
+  name = "Daniel Travieso"
+
+# Date formats used across post headers and post info.
+[params.dateform]
+  LongDate = "Jan 2, 2006"
+  ShortDate = "Jan 2"
+  NumDateShort = "2006-01-02"
+  NumDateLong = "2006-01-02 15:04 -0700"
+
+[params.pages]
+  relatedPosts = true  # Add a related content section to all single posts page
 
 [menu]
 
