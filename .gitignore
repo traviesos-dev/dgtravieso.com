@@ -1,5 +1,10 @@
-/public/
-/resources/_gen/
+public/
+resources/_gen/
 *.code-workspace
 .hugo_build.lock
 mise.toml
+hugo.exe
+hugo_debug.log
+
+*.orig
+*~

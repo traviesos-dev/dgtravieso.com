@@ -15,20 +15,17 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v2
 
-    - name: Update theme
-      run: git submodule update --init --recursive
+    - name: Setup Go
+      uses: actions/setup-go@v6
+      with:
+        go-version: '1.27'
 
     - name: Install hugo
       uses: peaceiris/actions-hugo@v2
       with:
-        # Pinned, not latest: hermit-v2 requires Hugo >= 0.146 (flat template
-        # layout); 0.171.2 is the stable release the migrated site was verified
-        # against. Keep in sync with the Dockerfile.
         hugo-version: '0.171.2'
         extended: true
 
-    # Modern Hugo dropped the embedded libsass: toCSS needs the dart-sass
-    # binary. Keep in sync with the Dockerfile.
     - name: Install dart-sass
       run: |
         set -euo pipefail
@@ -40,6 +37,9 @@ jobs:
       run: |
         hugo version
         sass --version
+      
+    - name: Fetch theme module
+      run: hugo mod get
 
     - name: Build
-      run: hugo --minify
+      run: hugo --gc --minify

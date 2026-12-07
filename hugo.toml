@@ -2,7 +2,13 @@ baseURL = "https://dgtravieso.com/"
 locale = "en-US"
 defaultContentLanguage = "en"
 title = "Daniel Travieso"
-theme = "hermit-v2"
+
+# hermit-v2 is fetched as a Hugo module, pinned in go.mod/go.sum (v1.1.37 ==
+# the former themes/hermit-v2 submodule commit 3b3a1dd0). Keep the pin in sync
+# when updating the theme.
+[module]
+  [[module.imports]]
+    path = "github.com/1bl4z3r/hermit-V2"
 
 rssLimit = 10  # Maximum number of items in the RSS feed.
 copyright = "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License." # This message is only used by the RSS template.
