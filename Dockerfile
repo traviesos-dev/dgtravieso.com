@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 FROM debian:bookworm-slim AS base
-RUN apt-get update && apt-get install -y --no-install-recommends wget && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates wget && rm -rf /var/lib/apt/lists/*
 
 FROM base AS hugo
 ARG HUGO_VERSION=0.171.2
@@ -16,8 +16,10 @@ RUN wget -q -O /tmp/dart-sass.tar.gz "https://github.com/sass/dart-sass/releases
     && tar -xzf /tmp/dart-sass.tar.gz -C /tmp
 
 FROM golang:1.27-bookworm AS site
+
 COPY --from=hugo /tmp/hugo /usr/local/bin/hugo
-COPY --from=sass /tmp/dart-sass/sass /usr/local/bin/sass
+COPY --from=sass /tmp/dart-sass /opt/dart-sass
+ENV PATH="/opt/dart-sass:${PATH}"
 
 WORKDIR /src
 
