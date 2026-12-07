@@ -20,10 +20,10 @@ jobs:
     - name: Install hugo
       uses: peaceiris/actions-hugo@v2
       with:
-        # Pinned, not latest: the hermit theme uses template APIs removed after
-        # v0.111 (.Site.Language.Get, .Site.Author, .Site.DisqusShortname and
-        # _internal/google_analytics_async). Keep in sync with the Dockerfile.
-        hugo-version: '0.111.3'
+        # Pinned, not latest: hermit-v2 requires Hugo >= 0.146 (flat template
+        # layout); 0.171.2 is the stable release the migrated site was verified
+        # against. Keep in sync with the Dockerfile.
+        hugo-version: '0.171.2'
         extended: true
 
     - name: Check install Hugo

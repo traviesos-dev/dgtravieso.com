@@ -290,6 +290,16 @@ table {
   }
 }
 
+// hermit-v2 renames .hdr-social to .hdr-links for the header icon row.
+.hdr-links {
+  display: inline-block;
+  margin-left: .6em;
+
+  &>a {
+    margin-left: .4em;
+  }
+}
+
 .hdr-btn {
   border: none;
   background: none;
@@ -534,7 +544,8 @@ p.img-404 {
   margin-top: 1.2em;
   line-height: normal;
 
-  .post-meta {
+  // hermit-v2 renames .post-meta to .post-date for the post header date.
+  .post-date {
     font-size: .9em;
     letter-spacing: normal;
     @include dimmed;
@@ -676,6 +687,34 @@ a.footnote-ref {
 }
 
 .post-info {
+  font-size: .8rem;
+  line-height: normal;
+  @include dimmed;
+
+  p {
+    margin: .8em 0;
+  }
+
+  a:hover {
+    border-bottom: 1px solid $theme;
+  }
+
+  svg {
+    margin-right: .8em;
+  }
+
+  .tag {
+    margin-right: .5em;
+
+    &::before {
+      content: "#"
+    }
+  }
+}
+
+// hermit-v2 renames .post-info to .post-description for the post metadata
+// block (author, tags, word count, date).
+.post-description {
   font-size: .8rem;
   line-height: normal;
   @include dimmed;

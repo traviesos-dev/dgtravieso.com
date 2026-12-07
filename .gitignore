@@ -1,3 +1,5 @@
 /public/
 /resources/_gen/
 *.code-workspace
+.hugo_build.lock
+mise.toml
